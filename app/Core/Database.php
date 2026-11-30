@@ -51,7 +51,9 @@ final class Database
 
         $endpoint = Env::get('DB_ENDPOINT_ID');
         if ($endpoint !== null && $endpoint !== '') {
-            $dsn .= sprintf(';options=--endpoint=%s', $endpoint);
+            // Plain endpoint= form: the --endpoint= form is not recognised when
+            // passed through PDO pgsql, and URL encoding breaks the parser.
+            $dsn .= sprintf(';options=endpoint=%s', $endpoint);
         }
 
         self::$pdo = new PDO($dsn, $user, $password, [

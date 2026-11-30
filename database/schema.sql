@@ -99,7 +99,7 @@ CREATE TABLE medicines (
     CONSTRAINT medicines_purchase_price_check CHECK (purchase_price >= 0),
     CONSTRAINT medicines_gst_check CHECK (gst_rate >= 0 AND gst_rate <= 100),
     CONSTRAINT medicines_reorder_check CHECK (reorder_level >= 0),
-    CONSTRAINT medicines_unit_check CHECK (unit IN ('strip', 'tablet', 'bottle', 'tube', 'box', 'vial', 'sachet'))
+    CONSTRAINT medicines_unit_check CHECK (unit IN ('strip', 'tablet', 'bottle', 'tube', 'box', 'vial', 'sachet', 'unit'))
 );
 
 CREATE TABLE purchases (
