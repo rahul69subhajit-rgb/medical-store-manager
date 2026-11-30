@@ -78,8 +78,8 @@ every completed item and commit it with the related work.
 
 ## 12 Final report
 
-- [NOT STARTED] `REPORT.md`.
+- [DONE] `REPORT.md` written with the full delivery summary and commit list.
 
 ## Next action
 
-Write `REPORT.md`, commit it with the final `PROGRESS.md` update, push main, then confirm the three viewport widths in a browser.
+Open the app in a browser at 360px, 768px and 1280px and record the visual and reduced motion results in this file.
