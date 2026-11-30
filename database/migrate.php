@@ -55,6 +55,18 @@ if ($usersExists && !$fresh) {
     echo "Schema created: 14 tables, indexes, triggers.\n";
 }
 
+$animationColumnExists = (bool) $pdo->query(
+    "SELECT EXISTS (
+        SELECT 1 FROM information_schema.columns
+        WHERE table_schema = 'public' AND table_name = 'users'
+          AND column_name = 'animations_enabled'
+    )"
+)->fetchColumn();
+if (!$animationColumnExists) {
+    $pdo->exec('ALTER TABLE users ADD COLUMN animations_enabled BOOLEAN NOT NULL DEFAULT TRUE');
+    echo "Added animations_enabled column to users.\n";
+}
+
 $userCount = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
 
 if ($userCount > 0) {
