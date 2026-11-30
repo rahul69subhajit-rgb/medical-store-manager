@@ -41,7 +41,16 @@ final class Router
      */
     public function dispatch(string $method, string $uri): bool
     {
-        $path = '/' . trim(parse_url($uri, PHP_URL_PATH) ?? '/', '/');
+        $path = parse_url($uri, PHP_URL_PATH) ?? '/';
+        $base = Session::basePath();
+        if ($base !== '') {
+            if ($path === $base) {
+                $path = '/';
+            } elseif (str_starts_with($path, $base . '/')) {
+                $path = substr($path, strlen($base));
+            }
+        }
+        $path = '/' . trim($path, '/');
         if ($path !== '/') {
             $path = rtrim($path, '/');
         }

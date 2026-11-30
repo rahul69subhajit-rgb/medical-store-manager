@@ -72,6 +72,8 @@ every completed item and commit it with the related work.
 - [DONE] CRUD for categories, medicines, suppliers, customers, users and settings.
 - [DONE] Purchases, stock adjustment, billing end to end, FEFO deduction and CSV export.
 - [DONE] All GET feature routes, 404, 500 view render and animation toggle persisted.
+- [DONE] Apache subfolder deployment verified over HTTP: root, login, protected routes,
+  assets, blocked app paths, login and logout redirects.
 - [UNVERIFIED] Browser visual confirmation at 360px, 768px and 1280px, and live
   reduced motion emulation. CSS breakpoints and JS guards exist and were statically
   checked, but no browser was driven in this environment.
