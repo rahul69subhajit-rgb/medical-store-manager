@@ -1,0 +1,14 @@
+# Route every request through public/, keep internals unreachable.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|storage|views)(/|$) - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
+
+# Extra hardening in case rewriting is disabled.
+<IfModule mod_authz_core.c>
+    <DirectoryMatch "^/.*/(app|config|database|storage|views)$">
+        Require all denied
+    </DirectoryMatch>
+</IfModule>
