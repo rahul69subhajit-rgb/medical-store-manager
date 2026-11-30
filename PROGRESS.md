@@ -6,7 +6,7 @@ every completed item and commit it with the related work.
 
 ## 0 Audit
 
-- [PARTIAL] Legacy app audited. Findings are in local ignored `.ccode/` notes, not in the repo.
+- [DONE] Legacy app audited; findings recorded in `docs/audit.md`.
 
 ## 1 NeonDB migration
 
@@ -14,7 +14,7 @@ every completed item and commit it with the related work.
 - [DONE] `database/schema.sql` with 14 tables, indexes, triggers and constraints.
 - [DONE] `database/seed.sql` with default admin, staff and demo pharmacy data.
 - [DONE] `database/migrate.php` with create and `--fresh` modes.
-- [NOT STARTED] Remove all local MySQL code and SQL files.
+- [DONE] Removed all local MySQL code, SQL files and static mockups.
 
 ## 2 Environment
 
