@@ -1,0 +1,28 @@
+# Environment and secrets
+.env
+.env.*.local
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Runtime artifacts
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/uploads/tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE folders
+.idea/
+.vscode/
+*.swp
+
+# Local tooling
+/.ccode/
