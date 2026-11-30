@@ -7,62 +7,74 @@ every completed item and commit it with the related work.
 ## 0 Audit
 
 - [DONE] Legacy app audited; findings recorded in `docs/audit.md`.
+- [DONE] Legacy MySQL files, duplicate handlers and static mockups removed.
 
 ## 1 NeonDB migration
 
 - [DONE] PDO pgsql singleton with TLS and endpoint option in `app/Core/Database.php`.
 - [DONE] `database/schema.sql` with 14 tables, indexes, triggers and constraints.
 - [DONE] `database/seed.sql` with default admin, staff and demo pharmacy data.
-- [DONE] `database/migrate.php` with create and `--fresh` modes.
-- [DONE] Removed all local MySQL code, SQL files and static mockups.
+- [DONE] `database/migrate.php` with create, incremental and `--fresh` modes.
+- [DONE] All local MySQL code and SQL files removed; live schema rebuilt from the new files.
 
 ## 2 Environment
 
-- [DONE] `.env.example`, `.env` ignored, hardened session config and env loader.
+- [DONE] `.env.example`, ignored `.env`, env loader and hardened session config.
 
 ## 3 Login
 
-- [PARTIAL] Admin `admin@medistock.com` / `admin@123` seeded with a verified bcrypt hash.
-- [NOT STARTED] Animated login controller, view and form handling.
+- [DONE] Animated split screen login with Lucide icons.
+- [DONE] Admin `admin@medistock.com` / `admin@123` seeded with a verified bcrypt hash.
+- [DONE] Login limiter, CSRF, session regeneration and activity logging.
 
 ## 4 Legal pages
 
-- [NOT STARTED] Terms and Privacy routes exist, no controller or view.
+- [DONE] Terms and Privacy pages with routes, views and footer links.
 
 ## 5 UI redesign
 
-- [PARTIAL] `public/assets/css/base.css` design system written, uncommitted at resume.
-- [NOT STARTED] Layouts, pill navbar, concentric circle motif, Lucide icons in views.
+- [DONE] Deep blue gradient tokens and self hosted fonts in `base.css`.
+- [DONE] Concentric circle line motif on login, landing and workspace.
+- [DONE] Pill navbar and pill buttons, Lucide icons only, no emojis or long dashes.
+- [DONE] Layouts, shared panels, tables, toasts, modals and responsive breakpoints.
 
 ## 6 Animation system
 
-- [NOT STARTED] Anime.js vendor file present. No motion module, tiers, toggle or transitions.
+- [DONE] Anime.js `motion.js` with essential and secondary tiers.
+- [DONE] Persistent per user Animations toggle in the topbar and profile.
+- [DONE] Page transitions, staggered entrances, counters and decorative rings.
+- [DONE] `prefers-reduced-motion` and `data-motion="off"` respected throughout.
 
 ## 7 Features
 
-- [NOT STARTED] Routes declared. No controllers, repositories or feature views.
-- [NOT STARTED] Landing, dashboard, medicines, categories, inventory, suppliers.
-- [NOT STARTED] Purchases, customers, FEFO billing, sales history and invoices.
-- [NOT STARTED] Reports with CSV export, users and roles, settings, activity log.
-- [NOT STARTED] 404 and 500 error pages.
+- [DONE] Landing, dashboard, medicines, categories, inventory and suppliers.
+- [DONE] Purchases with batch creation, customers with history and FEFO billing.
+- [DONE] Sales history, printable invoices and five report types with CSV export.
+- [DONE] Users and roles, settings, profile, activity log, 404 and 500 pages.
 
 ## 8 PHP quality
 
-- [NOT STARTED] Final review, static checks and optimisation.
+- [DONE] Final review, `php -l` on all PHP files and `node --check` on all scripts.
+- [DONE] No PHP errors or warnings in the final authenticated HTTP pass.
 
 ## 9 Git workflow
 
 - [DONE] Main only, small lowercase imperative commits, pushed to origin after sections.
-- [PARTIAL] Future commits still to follow the same convention.
 
 ## 10 Documentation
 
-- [PARTIAL] README still describes the legacy MySQL app and old credentials.
+- [DONE] README rewritten for NeonDB setup, features, security and layout.
 
 ## 11 Testing
 
-- [PARTIAL] Infrastructure checked: PHP 8.2 with pdo_pgsql, Neon connected, schema and seed
-  verified, admin hash verified. No functional or browser test pass yet.
+- [DONE] Infrastructure: PHP 8.2 with pdo_pgsql, Neon connection, schema and seed verified.
+- [DONE] Login success, failure, CSRF rejection, logout and protected route redirects.
+- [DONE] CRUD for categories, medicines, suppliers, customers, users and settings.
+- [DONE] Purchases, stock adjustment, billing end to end, FEFO deduction and CSV export.
+- [DONE] All GET feature routes, 404, 500 view render and animation toggle persisted.
+- [UNVERIFIED] Browser visual confirmation at 360px, 768px and 1280px, and live
+  reduced motion emulation. CSS breakpoints and JS guards exist and were statically
+  checked, but no browser was driven in this environment.
 
 ## 12 Final report
 
@@ -70,4 +82,4 @@ every completed item and commit it with the related work.
 
 ## Next action
 
-Commit `public/assets/css/base.css` together with this `PROGRESS.md`, then remove the legacy MySQL files.
+Write `REPORT.md`, commit it with the final `PROGRESS.md` update, push main, then confirm the three viewport widths in a browser.
