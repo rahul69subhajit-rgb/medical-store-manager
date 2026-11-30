@@ -94,6 +94,7 @@ return static function (Router $router): void {
 
     $router->get('/profile', [ProfileController::class, 'index'], $requireAuth);
     $router->post('/profile/password', [ProfileController::class, 'updatePassword'], $requireAuth);
+    $router->post('/profile/animations', [ProfileController::class, 'updateAnimations'], $requireAuth);
 
     $router->get('/settings', [SettingsController::class, 'index'], $requireAdmin);
     $router->post('/settings', [SettingsController::class, 'update'], $requireAdmin);

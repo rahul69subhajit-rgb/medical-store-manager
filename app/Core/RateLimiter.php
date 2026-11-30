@@ -41,7 +41,7 @@ final class RateLimiter
         $stmt->execute([
             'email' => $email,
             'ip' => $ip,
-            'successful' => $successful,
+            'successful' => $successful ? 1 : 0,
         ]);
         self::prune($pdo);
     }
@@ -69,7 +69,7 @@ final class RateLimiter
         return max(0, $seconds);
     }
 
-    private static function prune(PDO $pdo): void
+    private static function prune(\PDO $pdo): void
     {
         $pdo->exec(
             "DELETE FROM login_attempts WHERE attempted_at < NOW() - INTERVAL '24 hours'"
